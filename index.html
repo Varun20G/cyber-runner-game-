@@ -1,0 +1,210 @@
+ <!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Cyber Runner 2026</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#050816;
+    overflow:hidden;
+    height:100vh;
+    font-family:Arial,sans-serif;
+}
+
+#start,#pause{
+    display:none;
+}
+
+.menu{
+    position:absolute;
+    top:20px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:10;
+}
+
+label{
+    padding:12px 24px;
+    margin:5px;
+    background:#00e5ff;
+    color:black;
+    font-weight:bold;
+    border-radius:30px;
+    cursor:pointer;
+    box-shadow:0 0 20px #00e5ff;
+}
+
+.scene{
+    width:100%;
+    height:100vh;
+    position:relative;
+    overflow:hidden;
+}
+
+.sky{
+    position:absolute;
+    inset:0;
+    background:
+    radial-gradient(circle at center,#1e3cff,#050816 70%);
+}
+
+.title{
+    position:absolute;
+    top:90px;
+    width:100%;
+    text-align:center;
+    color:white;
+    font-size:50px;
+    letter-spacing:6px;
+    text-shadow:0 0 20px cyan;
+}
+
+.player{
+    position:absolute;
+    width:80px;
+    height:40px;
+    background:cyan;
+    bottom:60px;
+    left:50%;
+    transform:translateX(-50%);
+    border-radius:50px;
+    box-shadow:0 0 30px cyan;
+}
+
+.player::before{
+    content:"";
+    position:absolute;
+    width:40px;
+    height:15px;
+    background:white;
+    top:12px;
+    left:20px;
+    border-radius:20px;
+}
+
+.enemy{
+    position:absolute;
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    background:#ff004c;
+    box-shadow:0 0 25px #ff004c;
+}
+
+.enemy1{
+    left:10%;
+    animation:fall 4s linear infinite;
+}
+
+.enemy2{
+    left:40%;
+    animation:fall 5s linear infinite;
+}
+
+.enemy3{
+    left:70%;
+    animation:fall 3.5s linear infinite;
+}
+
+.enemy4{
+    left:85%;
+    animation:fall 6s linear infinite;
+}
+
+@keyframes fall{
+    from{
+        top:-80px;
+    }
+    to{
+        top:110%;
+    }
+}
+
+.grid{
+    position:absolute;
+    width:200%;
+    height:200%;
+    left:-50%;
+    bottom:-80%;
+    background:
+    linear-gradient(#00ffff22 2px,transparent 2px),
+    linear-gradient(90deg,#00ffff22 2px,transparent 2px);
+    background-size:50px 50px;
+    transform:rotateX(80deg);
+    animation:gridMove 2s linear infinite;
+}
+
+@keyframes gridMove{
+    from{
+        background-position:0 0;
+    }
+    to{
+        background-position:0 50px;
+    }
+}
+
+#start:not(:checked) ~ .scene .enemy{
+    animation-play-state:paused;
+}
+
+#start:not(:checked) ~ .scene .grid{
+    animation-play-state:paused;
+}
+
+#pause:checked ~ .scene .enemy,
+#pause:checked ~ .scene .grid{
+    animation-play-state:paused;
+}
+
+.stars{
+    position:absolute;
+    inset:0;
+    background-image:
+    radial-gradient(white 1px,transparent 1px);
+    background-size:50px 50px;
+    animation:stars 20s linear infinite;
+}
+
+@keyframes stars{
+    from{transform:translateY(0);}
+    to{transform:translateY(500px);}
+}
+</style>
+</head>
+<body>
+
+<input type="checkbox" id="start">
+<input type="checkbox" id="pause">
+
+<div class="menu">
+    <label for="start">▶ START</label>
+    <label for="pause">⏸ PAUSE</label>
+</div>
+
+<div class="scene">
+
+<div class="sky"></div>
+<div class="stars"></div>
+
+<h1 class="title">CYBER RUNNER 2026</h1>
+
+<div class="grid"></div>
+
+<div class="enemy enemy1"></div>
+<div class="enemy enemy2"></div>
+<div class="enemy enemy3"></div>
+<div class="enemy enemy4"></div>
+
+<div class="player"></div>
+
+</div>
+
+</body>
+</html>
